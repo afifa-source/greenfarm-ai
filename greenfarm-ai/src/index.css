@@ -1,0 +1,135 @@
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap");
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Fraunces", serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+  --font-mono: "IBM Plex Mono", monospace;
+  --font-nastaliq: "Noto Nastaliq Urdu", serif;
+  --font-devanagari: "Noto Sans Devanagari", sans-serif;
+
+  /* Light (default) surface */
+  --color-canvas: #f3f2ec;
+  --color-canvas-2: #eae8df;
+  --color-ink: #1b2440;
+  --color-ink-soft: #4b5372;
+
+  /* Dark surface */
+  --color-abyss: #0a0e18;
+  --color-abyss-2: #121729;
+  --color-abyss-3: #1b2138;
+  --color-mist: #c7cbe0;
+
+  /* Brand accents (same in both modes) */
+  --color-harvest: #c4791f;
+  --color-harvest-light: #e0a04a;
+  --color-field: #647556;
+  --color-field-light: #8ea87a;
+  --color-horizon: #16233e;
+  --color-horizon-2: #202f52;
+  --color-signal: #d65f45;
+  --color-sky: #3b82c4;
+  --color-gold: #d4af6a;
+}
+
+:root {
+  color-scheme: light;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+:root.dark { color-scheme: dark; }
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  background: var(--color-canvas);
+  color: var(--color-ink);
+}
+.dark body {
+  background: var(--color-abyss);
+  color: var(--color-mist);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  overflow-x: hidden;
+}
+
+@layer base {
+  a { text-decoration: none; }
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+/* Script-aware typography */
+:root[lang="ur"] body, :root[lang="pa"] body {
+  font-family: var(--font-nastaliq);
+  line-height: 2.1;
+}
+:root[lang="ur"] h1, :root[lang="ur"] h2, :root[lang="ur"] h3, :root[lang="ur"] h4,
+:root[lang="pa"] h1, :root[lang="pa"] h2, :root[lang="pa"] h3, :root[lang="pa"] h4 {
+  font-family: var(--font-nastaliq);
+  font-weight: 700;
+}
+:root[lang="hi"] body { font-family: var(--font-devanagari); }
+:root[lang="hi"] h1, :root[lang="hi"] h2, :root[lang="hi"] h3, :root[lang="hi"] h4 {
+  font-family: var(--font-devanagari);
+  font-weight: 600;
+}
+
+/* Nastaliq glyphs stack vertically and need far more line-height than
+   Latin type at the same font-size, especially at hero scale — without
+   this, wrapped lines collide. Higher specificity than the Tailwind
+   utility classes on the h1 (text-[...]/leading-[...]) so it wins
+   without !important. */
+:root[lang="ur"] h1, :root[lang="pa"] h1 {
+  font-size: clamp(26px, 5vw, 46px);
+  line-height: 2.3;
+}
+
+/* Leaflet map container needs an explicit height and its own CSS import */
+.leaflet-container {
+  font-family: var(--font-body);
+}
+
+.grain-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  pointer-events: none;
+  opacity: 0.025;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+.dark .grain-overlay {
+  opacity: 0.05;
+}
+
+/* Scrollbar polish (webkit) */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(100, 117, 86, 0.35); border-radius: 20px; }
+.dark ::-webkit-scrollbar-thumb { background: rgba(224, 160, 74, 0.25); }

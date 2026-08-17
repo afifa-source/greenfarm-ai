@@ -1,0 +1,7 @@
+.env
+__pycache__/
+*.pyc
+greenfarm.db
+.venv/
+venv/
+*.log
